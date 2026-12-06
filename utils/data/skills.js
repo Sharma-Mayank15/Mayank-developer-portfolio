@@ -2,7 +2,7 @@ export const skillGroups = [
   {
     title: "AI & ML",
     note: "What I build",
-    items: ["LLM applications", "RAG pipelines", "LangChain", "OpenAI API", "Claude API", "MCP · Agent Skills", "Prompt engineering", "LLM evaluation", "YOLO · computer vision", "ONNX Runtime · OpenCV", "Keras · Deep RL (DQN)", "Vertex AI"],
+    items: ["LLM applications", "RAG pipelines", "LangChain", "OpenAI API", "Claude API", "MCP · Agent Skills", "Prompt engineering", "LLM evaluation", "YOLO · computer vision", "ONNX Runtime · OpenCV", "Keras · Deep RL (DQN)", "AI agents · local LLMs", "Ollama · llama.cpp", "GGUF quantization", "Qwen · Nemotron · Gemini", "NLP", "Vertex AI"],
   },
   {
     title: "Product engineering",
@@ -17,7 +17,7 @@ export const skillGroups = [
   {
     title: "Tooling",
     note: "How it ships",
-    items: ["Git & GitHub", "Code review", "Docker", "Chrome DevTools", "Claude Code", "Vercel", "AWS (EC2, S3)", "Python", "Java", "C++"],
+    items: ["Git & GitHub", "Code review", "Docker", "Chrome DevTools", "Claude Code", "Vercel", "AWS (EC2, S3)", "Render", "Tailscale", "Python", "Java", "C++"],
   },
 ];
 

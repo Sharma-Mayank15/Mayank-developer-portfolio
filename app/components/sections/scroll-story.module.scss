@@ -1,21 +1,28 @@
-/* Scroll-driven exploded view. Everything here is only used by the enhanced
-   (JS + motion allowed) version; the static fallback is plain Tailwind. */
+/* Autoplaying exploded view. Everything here is only used by the enhanced
+   (JS + motion allowed) version; the static fallback is plain Tailwind.
+   The section is one screen tall and scrolls normally: no pinning, no scroll-jacking. */
 
 .section {
   position: relative;
-  height: var(--len, 450vh);
+  height: 100vh;
+  height: min(100svh, 56rem);
+  min-height: 38rem;
 
   @media (max-width: 767px) {
-    height: var(--len-m, 400vh);
+    height: auto;
+    min-height: 0;
   }
 }
 
 .stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   overflow: hidden;
+
+  @media (max-width: 767px) {
+    height: auto;
+    padding: 0.5rem 0 2rem;
+  }
 
   /* soft floor light behind the object */
   &::before {
@@ -67,9 +74,9 @@
 
   @media (max-width: 767px) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 50% minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: start;
-    row-gap: 0;
+    row-gap: 1.25rem;
   }
 }
 
@@ -93,6 +100,7 @@
   justify-content: flex-start;
   padding-left: calc(var(--w) * 0.12);
   perspective: 1700px;
+  transition: opacity 0.38s ease; /* crossfade when the loop restarts */
 
   /* narrower desktops: keep room on the right for the layer label */
   @media (max-width: 1180px) {
@@ -101,11 +109,12 @@
   }
 
   @media (max-width: 767px) {
-    --w: min(300px, 76vw, 34svh);
+    /* phones play the layers flat (no 3D tilt), so the frame can use the full width */
+    --w: min(400px, calc(100vw - 2.5rem));
     order: 1;
+    height: calc(var(--w) / 1.6 + 1.25rem);
     justify-content: center;
     padding-left: 0;
-    padding-top: 3.5rem; /* clear the floating nav */
     perspective: 1100px;
   }
 }
@@ -119,7 +128,8 @@
   }
 
   @media (max-width: 767px) {
-    --w: min(236px, 60vw, 27svh);
+    --w: min(196px, 50vw, 24svh);
+    height: calc(var(--w) * 1.3 + 1.5rem); /* portrait planes are 4:5, taller than wide */
   }
 }
 
@@ -133,7 +143,8 @@
   }
 
   @media (max-width: 767px) {
-    --w: min(250px, 64vw, 29svh);
+    --w: min(230px, 60vw, 28svh);
+    height: calc(var(--w) * 1.1 + 1.5rem);
     padding-left: 0;
   }
 }
@@ -369,5 +380,146 @@
     transform: none;
     transition-delay: 0.12s;
     pointer-events: auto;
+  }
+}
+
+/* ---------- chapter bar (video-style progress) ---------- */
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  max-width: 29rem;
+
+  @media (max-width: 767px) {
+    margin-top: 1.5rem;
+  }
+}
+
+.playBtn {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ededef;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+
+  &:hover {
+    border-color: rgba(255, 107, 44, 0.6);
+    background: rgba(255, 107, 44, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 107, 44, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+.chapters {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chapterItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.chapter {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 7px;
+  padding: 6px 0;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 107, 44, 0.7);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.chapterNum {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #62656e;
+  transition: color 0.3s;
+
+  .chapter[data-on="true"] & {
+    color: #ff6b2c;
+  }
+
+  .chapter[data-done="true"] & {
+    color: #9a9ca5;
+  }
+
+  .chapter:hover & {
+    color: #ededef;
+  }
+}
+
+.chapterBar {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chapterFill {
+  position: absolute;
+  inset: 0;
+  background: #ff6b2c;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.playerHint {
+  margin-top: 0.625rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: #62656e;
+}
+
+.speedBtn {
+  flex: none;
+  min-width: 2.6rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: #ededef;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &:hover {
+    border-color: rgba(255, 107, 44, 0.6);
+    background: rgba(255, 107, 44, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 107, 44, 0.7);
+    outline-offset: 2px;
   }
 }

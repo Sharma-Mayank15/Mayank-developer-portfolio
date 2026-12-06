@@ -6,7 +6,6 @@ import { personalData } from "@/utils/data/personal-data";
 import CommandPalette from "./components/command-palette";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
-import PacedScroll from "./components/paced-scroll";
 import ScrollProgress from "./components/scroll-progress";
 import SpartanBot from "./components/spartan-bot";
 import "./css/globals.scss";
@@ -22,7 +21,7 @@ const serif = Instrument_Serif({
 });
 
 const description =
-  "Mayank Sharma, AI & Software Engineer. Builds applied-AI systems (computer vision, RAG/LLM apps, deep RL) like Guardian Lens, and ships them in real-time React & TypeScript products at Ditstek Innovations.";
+  "Mayank Sharma, Associate Software Engineer, AI at Ditstek Innovations. Builds applied-AI systems (computer vision, RAG/LLM apps, local LLMs and AI agents, deep RL) like Guardian Lens, and ships them in real-time React & TypeScript products.";
 
 export const metadata = {
   metadataBase: new URL(personalData.siteUrl),
@@ -31,7 +30,7 @@ export const metadata = {
     template: "%s · Mayank Sharma",
   },
   description,
-  keywords: ["Mayank Sharma", "AI Engineer", "Software Engineer", "LLM", "RAG", "Computer Vision", "React", "TypeScript", "Frontend", "AI", "Portfolio"],
+  keywords: ["Mayank Sharma", "AI Engineer", "Software Engineer", "LLM", "RAG", "Computer Vision", "React", "TypeScript", "AI Agents", "Local LLMs", "AI", "Portfolio"],
   openGraph: {
     title: "Mayank Sharma | AI & Software Engineer",
     description,
@@ -55,7 +54,6 @@ export default function RootLayout({ children }) {
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <PacedScroll />
         <ScrollProgress />
         <SpartanBot />
         <ToastContainer theme="dark" position="bottom-right" />

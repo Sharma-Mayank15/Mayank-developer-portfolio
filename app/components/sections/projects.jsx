@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiGithub, FiLock } from "react-icons/fi";
 import { featuredProjects, otherProjects } from "@/utils/data/projects-data";
 import { TechChip } from "../tech-icon";
 import { Reveal, SectionHeading, Spotlight } from "../ui";
+import RouterDemo from "./router-demo";
 import ProjectStory from "./stories";
 
 /** Compact facts for one project. The scroll story above it carries the visual. */
@@ -21,6 +22,13 @@ function ProjectDetails({ project }) {
           </div>
           <h3 className="mt-5 text-2xl font-medium tracking-tight text-fg md:text-3xl">{project.name}</h3>
           <p className="mt-1 font-serif text-lg italic text-fg-muted">{project.subtitle}</p>
+
+          {/* Projects without a story above carry their demo here, so this column isn't empty. */}
+          {project.demo === "router" && (
+            <div className="mt-7">
+              <RouterDemo />
+            </div>
+          )}
 
           <div className="mt-auto flex items-end gap-4 pt-7">
             {project.code ? (
@@ -42,6 +50,9 @@ function ProjectDetails({ project }) {
         </div>
 
         <div className="border-t border-white/[0.06] pt-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+          {project.description && !project.visual && (
+            <p className="mb-6 text-pretty leading-relaxed text-fg-muted">{project.description}</p>
+          )}
           <ul className="space-y-2.5">
             {project.points.map((pt) => (
               <li key={pt} className="flex gap-3 text-sm leading-relaxed text-fg-muted">
@@ -69,15 +80,25 @@ export default function Projects() {
       {/* The negative margins below only eat into the empty top/bottom of a story's 100svh stage. */}
       <div className="container-page md:mb-[max(-8svh,-4rem)]">
         <SectionHeading index="02" label="Selected AI work" title={<>Applied AI, built to run in the <span className="font-serif italic text-fg-muted">real world</span>.</>}>
-          Computer vision at the edge, retrieval-augmented LLMs and reinforcement learning. Each one taken from idea to
+          Computer vision at the edge, retrieval-augmented LLMs, reinforcement learning and local AI agents. Each one taken from idea to
           a working system.
         </SectionHeading>
       </div>
 
       {featuredProjects.map((p) => (
         <Fragment key={p.id}>
-          <ProjectStory visual={p.visual} />
-          <div className="container-page relative z-10 mt-[max(-4svh,-2rem)] md:mt-[max(-12svh,-6rem)]">
+          {p.visual && <ProjectStory visual={p.visual} />}
+          {/* Under the 3D story the card tucks into the stage's empty bottom; under a video player it follows
+              closely; with no media above it stands alone. */}
+          <div
+            className={`container-page relative z-10 ${
+              p.visual === "cctv"
+                ? "mt-[max(-4svh,-2rem)] md:mt-[max(-12svh,-6rem)]"
+                : p.visual
+                  ? "mt-0"
+                  : "mt-16 md:mt-24"
+            }`}
+          >
             <ProjectDetails project={p} />
           </div>
         </Fragment>

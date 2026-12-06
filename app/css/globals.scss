@@ -226,3 +226,18 @@ body {
     transform: none;
   }
 }
+
+/* Giant outlined words (word-marquee.jsx): the word nearest the centre fills in. */
+.word-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+  transition: color 0.45s ease, -webkit-text-stroke-color 0.45s ease;
+}
+.word-outline[data-on][data-fill="signal"] {
+  color: #ff6b2c;
+  -webkit-text-stroke-color: #ff6b2c;
+}
+.word-outline[data-on][data-fill="fg"] {
+  color: #ededef;
+  -webkit-text-stroke-color: #ededef;
+}

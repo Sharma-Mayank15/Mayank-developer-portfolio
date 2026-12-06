@@ -4,20 +4,22 @@ export const experiences = [
     company: "Ditstek Innovations",
     companyNote: "Offshore software development firm",
     url: "https://www.ditstek.com",
-    role: "Software Engineer, React JS",
+    role: "Associate Software Engineer, AI",
     location: "Mohali, India",
     start: "Aug 2025",
     end: "Present",
     current: true,
     highlights: [
-      "Contributed to Guardian Lens, the company's computer-vision workplace-safety platform: training YOLO models and building the edge inference pipeline (see Selected work).",
+      "Created Guardian Lens, the company's in-house computer-vision workplace-safety platform: trained and fine-tuned the YOLO models and built the edge inference pipeline (see Selected work).",
+      "Built and maintain the AI agents used by the frontend engineering team, and contributed to the company initiative to run AI agents locally on organization machines.",
       "Working in a Git pull-request workflow with regular code reviews, debugging in Chrome DevTools and using AI-assisted development (Claude Code) daily.",
     ],
     products: [
       {
-        name: "CityWide CWS",
+        // Client names stay off the site (as on the résumé): describe the product, not the brand.
+        name: "Security workforce management",
         region: "United States",
-        kind: "Security workforce management platform",
+        kind: "Real-time dispatch, guard tours and call management",
         points: [
           "Built real-time dispatch status, guard tour tracking and call management views consuming live Socket.IO event streams.",
           "Integrated REST APIs against backend contracts, handling loading, error and empty states across data-heavy tables and live views.",
@@ -26,9 +28,9 @@ export const experiences = [
         stack: ["React", "TypeScript", "Redux", "Socket.IO", "REST"],
       },
       {
-        name: "Happy Whole Human",
+        name: "Health & wellness platform",
         region: "Spain",
-        kind: "Multi-role wellness platform",
+        kind: "Role-based dashboards for Admin, Coach and Client",
         points: [
           "Developed role-based dashboards for Admin, Coach and Client with reusable, typed React components.",
           "Integrated Stripe payments for coaching plans and subscriptions.",

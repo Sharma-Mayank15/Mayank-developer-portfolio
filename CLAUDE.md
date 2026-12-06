@@ -5,7 +5,8 @@ Context for any Claude session working in this repo: who Mayank is, how he wants
 ## Positioning (read first)
 
 - Present Mayank as an **AI-focused software engineer**, not "a frontend developer". Lead with applied AI (computer vision, LLMs/RAG, deep RL, agentic/AI-native workflows). React/TypeScript is how the AI reaches users ("product engineering"), not the headline.
-- Keep facts honest. His official job title is **Software Engineer — React JS** at Ditstek. Don't change the title or invent AI work at Ditstek beyond Guardian Lens.
+- Keep facts honest. His title on the site is **Associate Software Engineer, AI** at Ditstek (his choice, Dec 2026; the résumé says "Software Engineer"). Don't change the title or invent AI work at Ditstek beyond Guardian Lens (which he created) and the internal AI agents listed below.
+- **Never name client products** (the résumé doesn't). Describe them by domain and region only, e.g. "Security workforce management (US client)".
 - **No em dashes or en dashes in any visitor-facing copy** (the owner reads them as AI-written). Use commas, colons, full stops, "to" for ranges, or a middle dot for labels.
 - The hero stat reads "3+ years building software and AI" (counting from his first projects in 2023). His professional employment is 1+ year (Ditstek, Aug 2025 to present); never state 3+ years of professional or production experience.
 - Tone: confident, specific, metric-driven. Don't write "passionate self-taught developer" filler.
@@ -16,19 +17,21 @@ Context for any Claude session working in this repo: who Mayank is, how he wants
 - Email: Mayankaryan309@gmail.com · Phone: +91 7528857335
 - GitHub: https://github.com/Sharma-Mayank15 · LinkedIn: https://www.linkedin.com/in/mayank-sharma15/
 - LeetCode: https://leetcode.com/u/Mayank_1511/ · Live site: https://mayank-developer-portfolio.vercel.app
-- Résumé: served from `public/Mayank_Sharma_Resume.pdf` (the 2026 "IBM" version). Replace that file to update it site-wide; `personalData.resume` points to it.
+- Résumé: served from `public/Mayank_Sharma_Resume.pdf` (the Dec 2026 version: Local LLM & Agent Stack, Agentic AI, no client names). Replace that file and bump the `?v=` date in `personalData.resume` to update it site-wide.
 
 ### Experience
 **Ditstek Innovations** (offshore software development firm, Mohali, https://www.ditstek.com)
-Software Engineer — React JS, **Aug 2025 – Present**
-- **CityWide CWS** (US security workforce management platform), built with React, TypeScript, Redux and Socket.IO. Real-time dispatch status, guard tour tracking and call management from live Socket.IO streams. REST integration with loading, error and empty states. Cut re-renders with React.memo, useMemo and useCallback.
-- **Happy Whole Human** (Spain, multi-role wellness platform), built with React, TypeScript, RTK Query, MongoDB and Stripe. Role-based dashboards for Admin, Coach and Client, Stripe payments, and RTK Query caching and invalidation.
+Associate Software Engineer, AI, **Aug 2025 – Present**
+- **Security workforce management** (US client; never name the product), built with React, TypeScript, Redux and Socket.IO. Real-time dispatch status, guard tour tracking and call management from live Socket.IO streams. REST integration with loading, error and empty states. Cut re-renders with React.memo, useMemo and useCallback.
+- **Health & wellness platform** (Spain-based client; never name the product), built with React, TypeScript, RTK Query, MongoDB and Stripe. Role-based dashboards for Admin, Coach and Client, Stripe payments, and RTK Query caching and invalidation.
+- **Agentic AI (internal tooling):** built and maintains the AI agents used by the frontend engineering team, and contributed to the company initiative to run AI agents locally on organization machines.
 - Git PR workflow with code reviews and Chrome DevTools; uses Claude Code daily.
 
 ### Projects (AI first)
 1. **Guardian Lens**, an AI-powered workplace safety platform. Organisation-level Ditstek project: **never link or publish its source**; the site shows no Source button for it. Stack: Python, YOLO, ONNX Runtime, OpenCV, FastAPI, React, PostgreSQL, Docker. He trained and enhanced local YOLO models for domain-specific safety detection (PPE, zones) from CCTV/IP streams, and built the edge pipeline: OpenCV + ONNX Runtime → deterministic safety rules → human-in-the-loop verification → FastAPI + PostgreSQL.
-2. **SmartResume**, a RAG-based LLM resume screening and evaluation system. Repo: https://github.com/Sharma-Mayank15/SmartResume-AI-Screener. Stack: FastAPI, LangChain, OpenAI API, Docker. Prompt workflows and LLM evaluation reach **90%+ screening accuracy**; Dockerized CI/CD.
+2. **RAG Resume Screener** (shown without its old "SmartResume" name), a RAG-based LLM resume screening and evaluation system. Repo: https://github.com/Sharma-Mayank15/SmartResume-AI-Screener. Stack: FastAPI, LangChain, OpenAI API, Docker. Prompt workflows and LLM evaluation reach **90%+ screening accuracy**; Dockerized CI/CD.
 3. **IntelliTraffic**, adaptive traffic signal control with deep RL. Repo: https://github.com/Sharma-Mayank15/IntelliTraffic-Adaptive-Traffic-Signal-Control-using-Deep-Reinforcement-Learning. Stack: Python, Keras, SUMO, TraCI, DQN. **−35% wait time** and **+28% convergence** from reward tuning.
+4. **Local AI Stack & Dashboard** (personal, no public repo). Qwen 3.5 9B (GGUF Q4_K_M) via Ollama/llama.cpp on a 16 GB MacBook GPU at 22 to 26 tok/s; Python dashboard with chat, saved chats synced across devices, analytics (tokens, speed, latency, devices, money saved vs paid APIs) and live system health; phone access anywhere over Tailscale with password auth; local RAG chatbot and multi-model router (Qwen, Nemotron); VS Code via Continue. Never publish its Tailscale/LAN IPs or password details. Rendered with the looping `router-demo.jsx` instead of a 3D story.
 - Older builds: AI Mental Health Assistant (FastAPI + OpenAI), Order Processing API (Node/Express/MySQL), User Auth API (FastAPI/PostgreSQL/JWT).
 
 ### Research, certifications, education
@@ -61,7 +64,8 @@ Software Engineer — React JS, **Aug 2025 – Present**
 - Page sections are in `app/components/sections/`, in order: hero → about (bento) → projects → experience → skills → contact. `project-visuals.jsx` holds pure-SVG animated illustrations; their keyframes live in `app/css/globals.scss`.
 - Shared primitives are in `app/components/ui.jsx` (`Reveal`, `Spotlight`, `SectionHeading`, `LocalTime`, `CopyEmail`). Also present: a ⌘K / Ctrl+K command palette (`command-palette.jsx`) and a floating nav that highlights the active section (`navbar.jsx`, whose `NAV_LINKS` the palette reuses).
 - **Hero "AI wire":** `utils/ai-news.js` fetches the day's top AI/tech stories from the public Hacker News Algolia API on the server (keyword filter, cached 30 min; the home page uses `revalidate = 1800`). `ai-wire.jsx` renders them. If the API is down the card simply doesn't render.
-- **Scroll features:** `scroll-story.jsx` (pinned exploded-view scene), `experience-timeline.jsx` (timeline rail), `hero-parallax.jsx`, `scroll-progress.jsx`. All are pure functions of scroll position, animate only transform/opacity, and fall back to static content under `prefers-reduced-motion` or without JS.
+- **Project media, one format per project so they don't look alike** (routing in `stories/index.jsx`): Guardian Lens uses `scroll-story.jsx`, an **autoplaying** 3D exploded view, one screen tall, with a chapter bar (click to jump, hover or pause to hold), played flat on phones. The RAG screener and IntelliTraffic use `video-story.jsx`: the SVG loops from `project-visuals.jsx` in a player frame with captions and a focus box (content in `stories/videos.jsx`). The local AI project uses `router-demo.jsx` in its card. Every player has play/pause and a 0.5× to 2× speed button. It used to be pinned and scroll-driven, which confused visitors whose page "stopped moving"; do not bring back scroll-pinning or wheel throttling (the old `paced-scroll.jsx` was removed for the same reason).
+- **Scroll features:** `experience-timeline.jsx` (timeline rail), `hero-parallax.jsx`, `scroll-progress.jsx`. These are pure functions of scroll position, animate only transform/opacity, and fall back to static content under `prefers-reduced-motion` or without JS.
 - **Design system:**
   - Colors: near-black `ink-*` surfaces, `fg` text tokens, a single `signal` accent (#ff6b2c, safety orange), and `ok` green for live/success states.
   - Fonts: Geist (sans), Geist Mono (labels/eyebrows), Instrument Serif italic (emphasis words).

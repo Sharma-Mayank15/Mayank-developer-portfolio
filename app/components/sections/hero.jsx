@@ -37,7 +37,7 @@ export default async function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-ok" />
             </span>
-            <span className="hidden sm:inline">Currently Software Engineer at</span>
+            <span className="hidden sm:inline">Currently Associate Software Engineer, AI at</span>
             <span className="sm:hidden">Now at</span>
             <span className="whitespace-nowrap text-fg">{personalData.company}</span>
             <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
