@@ -254,7 +254,7 @@ body {
   transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .cert-wall:hover .cert-wall__plane,
-.cert-wall:focus-within .cert-wall__plane {
+.cert-wall:has(:focus-visible) .cert-wall__plane {
   transform: rotateX(3deg) rotateY(-2deg) rotateZ(0.5deg) scale(1);
 }
 .cert-row {
@@ -271,7 +271,7 @@ body {
   animation-direction: reverse;
 }
 .cert-wall:hover .cert-track,
-.cert-wall:focus-within .cert-track,
+.cert-wall:has(:focus-visible) .cert-track,
 .cert-wall[data-paused] .cert-track {
   animation-play-state: paused;
 }

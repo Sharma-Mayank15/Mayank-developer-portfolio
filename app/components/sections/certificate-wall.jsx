@@ -28,7 +28,8 @@ function CertCard({ cert, onOpen, duplicate }) {
       // Mouse-down focus would make the browser scroll the moving row to the card, so the click
       // would land on a different card. Keyboard focus is unaffected.
       onMouseDown={(e) => e.preventDefault()}
-      onClick={(e) => onOpen(indexOf(cert.slug), e.currentTarget)}
+      // detail is 0 for a click made with Enter/Space, so only keyboard users get focus back on close.
+      onClick={(e) => onOpen(indexOf(cert.slug), e.currentTarget, e.detail === 0)}
       className="cert-card group"
       data-duplicate={duplicate || undefined}
     >
@@ -50,9 +51,9 @@ export default function CertificateWall() {
   const [open, setOpen] = useState(null); // { index, rect, trigger }
   const [paused, setPaused] = useState(false);
 
-  const onOpen = useCallback((index, trigger) => {
+  const onOpen = useCallback((index, trigger, viaKeyboard) => {
     const img = trigger.querySelector("img");
-    setOpen({ index, rect: img?.getBoundingClientRect() ?? null, trigger });
+    setOpen({ index, rect: img?.getBoundingClientRect() ?? null, trigger: viaKeyboard ? trigger : null });
   }, []);
 
   return (
@@ -134,7 +135,10 @@ function CertViewer({ start, onClose }) {
     const trigger = start.trigger;
     return () => {
       document.body.style.overflow = prev;
-      trigger?.focus?.({ preventScroll: true });
+      // Keyboard opens return focus to the card. Mouse opens drop focus, so the wall (which pauses
+      // while it holds focus) keeps drifting after the viewer closes.
+      if (trigger) trigger.focus({ preventScroll: true });
+      else document.activeElement?.blur?.();
     };
   }, [mounted, start.trigger]);
 
