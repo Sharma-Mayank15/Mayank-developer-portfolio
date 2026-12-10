@@ -374,7 +374,6 @@ body {
 .cert-viewer__slide[data-dir="-1"] { animation: cert-in-prev 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .cert-viewer__caption { animation: cert-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .cert-viewer__btn {
-  display: grid;
   place-items: center;
   height: 40px;
   width: 40px;

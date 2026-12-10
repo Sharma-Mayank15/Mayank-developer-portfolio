@@ -213,7 +213,7 @@ function CertViewer({ start, onClose }) {
         <span className="font-mono text-[11px] tabular-nums text-fg-muted">
           {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
-        <button ref={closeRef} type="button" onClick={close} className="cert-viewer__btn" aria-label="Close preview">
+        <button ref={closeRef} type="button" onClick={close} className="cert-viewer__btn grid" aria-label="Close preview">
           <FiX aria-hidden />
         </button>
       </div>
@@ -254,10 +254,10 @@ function CertViewer({ start, onClose }) {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(-1)} className="cert-viewer__btn sm:hidden" aria-label="Previous certificate">
+            <button type="button" onClick={() => go(-1)} className="cert-viewer__btn grid sm:hidden" aria-label="Previous certificate">
               <FiArrowLeft aria-hidden />
             </button>
-            <button type="button" onClick={() => go(1)} className="cert-viewer__btn sm:hidden" aria-label="Next certificate">
+            <button type="button" onClick={() => go(1)} className="cert-viewer__btn grid sm:hidden" aria-label="Next certificate">
               <FiArrowRight aria-hidden />
             </button>
             <a href={cert.url} target="_blank" rel="noreferrer" className="btn-primary !py-2">
