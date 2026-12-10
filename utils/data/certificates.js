@@ -1,9 +1,11 @@
 // Certificates shown as images in the "Certifications" wall (app/components/sections/certificate-wall.jsx).
-// Images live in public/certificates/ (cropped screenshots of each verify page, 1152x872).
+// Images live in public/certificates/ (cropped screenshots of each verify page). Anthropic ones verify on
+// Skilljar by default; Coursera ones pass their own `url`.
 // To add one: drop the image in public/certificates/ and add an entry here. `id` is the credential ID
 // from the verify URL; `url` is what the "Verify credential" button opens.
 
 const skilljar = (id) => `https://verify.skilljar.com/c/${id}`;
+const coursera = (id) => `https://www.coursera.org/account/accomplishments/verify/${id}`;
 
 export const certificates = [
   {
@@ -26,6 +28,22 @@ export const certificates = [
     issuer: "Anthropic",
     issued: "Aug 2026",
     id: "civvewey3cac",
+  },
+  {
+    slug: "ibm-flask-ai-apps",
+    title: "Build & Deploy AI Applications with Python & Flask",
+    issuer: "IBM",
+    issued: "Mar 2024",
+    id: "AZEGLV9JP247",
+    url: coursera("AZEGLV9JP247"),
+  },
+  {
+    slug: "google-cybersecurity-python",
+    title: "Automate Cybersecurity Tasks with Python",
+    issuer: "Google",
+    issued: "Mar 2024",
+    id: "FKF7KANM4UM2",
+    url: coursera("FKF7KANM4UM2"),
   },
   {
     slug: "ai-fluency-builders",
@@ -56,6 +74,22 @@ export const certificates = [
     id: "72vbai3sbakr",
   },
   {
+    slug: "scientific-paper-polytechnique",
+    title: "How to Write and Publish a Scientific Paper",
+    issuer: "École Polytechnique",
+    issued: "Mar 2024",
+    id: "3FKSES43XXNH",
+    url: coursera("3FKSES43XXNH"),
+  },
+  {
+    slug: "learnquest-java",
+    title: "Introduction to Java as a Second Language",
+    issuer: "LearnQuest",
+    issued: "Jun 2024",
+    id: "X4DLT2AG6FLL",
+    url: coursera("X4DLT2AG6FLL"),
+  },
+  {
     slug: "ai-capabilities-limitations",
     title: "AI Capabilities and Limitations",
     issuer: "Anthropic",
@@ -83,4 +117,4 @@ export const certificates = [
     issued: "Jun 2026",
     id: "c3fizzycbj7m",
   },
-].map((c) => ({ ...c, url: skilljar(c.id), image: `/certificates/${c.slug}.jpg` }));
+].map((c) => ({ ...c, url: c.url ?? skilljar(c.id), image: `/certificates/${c.slug}.jpg` }));

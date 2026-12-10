@@ -59,8 +59,8 @@ export default function CertificateWall() {
     <div>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4 px-1">
         <p className="max-w-xl text-pretty text-sm text-fg-muted">
-          My Anthropic Academy certificates, from Claude Code to agent skills. Click any one to see it full size and
-          verify the credential.
+          From Anthropic Academy, Google, IBM and more, from Claude Code and agent skills to AI apps in Python. Click
+          any one to see it full size and verify the credential.
         </p>
         <button
           type="button"
