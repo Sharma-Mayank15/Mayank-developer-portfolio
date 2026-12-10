@@ -259,6 +259,7 @@ body {
 }
 .cert-row {
   overflow: hidden;
+  overflow: clip; /* unlike hidden, focus can't scroll a clipped row out of step with the drift */
   padding-block: 14px;
 }
 .cert-track {

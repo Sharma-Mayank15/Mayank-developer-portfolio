@@ -25,6 +25,9 @@ function CertCard({ cert, onOpen, duplicate }) {
       tabIndex={duplicate ? -1 : 0}
       aria-hidden={duplicate || undefined}
       aria-label={duplicate ? undefined : `Preview certificate: ${cert.title}`}
+      // Mouse-down focus would make the browser scroll the moving row to the card, so the click
+      // would land on a different card. Keyboard focus is unaffected.
+      onMouseDown={(e) => e.preventDefault()}
       onClick={(e) => onOpen(indexOf(cert.slug), e.currentTarget)}
       className="cert-card group"
       data-duplicate={duplicate || undefined}
