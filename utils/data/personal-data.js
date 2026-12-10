@@ -25,7 +25,7 @@ export const personalData = {
     buyMeACoffee: "MAYANK_SHARMA15", // buymeacoffee.com handle
     githubSponsors: "", // your GitHub username, once GitHub Sponsors is enabled on the account
   },
-  siteUrl: "https://mayank-developer-portfolio.vercel.app",
+  siteUrl: "https://mayanksharma.is-a.dev",
 };
 
 export const stats = [

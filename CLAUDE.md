@@ -16,7 +16,7 @@ Context for any Claude session working in this repo: who Mayank is, how he wants
 **Mayank Sharma**, Chandigarh, India (IST)
 - Email: Mayankaryan309@gmail.com · Phone: +91 7528857335
 - GitHub: https://github.com/Sharma-Mayank15 · LinkedIn: https://www.linkedin.com/in/mayank-sharma15/
-- LeetCode: https://leetcode.com/u/Mayank_1511/ · Live site: https://mayank-developer-portfolio.vercel.app
+- LeetCode: https://leetcode.com/u/Mayank_1511/ · Live site: https://mayanksharma.is-a.dev
 - Résumé: served from `public/Mayank_Sharma_Resume.pdf` (the Dec 2026 version: Local LLM & Agent Stack, Agentic AI, no client names). Replace that file and bump the `?v=` date in `personalData.resume` to update it site-wide.
 
 ### Experience
