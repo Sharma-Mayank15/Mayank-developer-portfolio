@@ -49,7 +49,7 @@ export const research = {
 };
 
 export const certifications = [
-  { issuer: "Anthropic Academy", items: "Claude Code, Claude API, Model Context Protocol, Agent Skills, Subagents" },
+  { issuer: "Anthropic Academy", items: "Claude API, Model Context Protocol" },
   { issuer: "Google", items: "Generative AI, Google Cloud AI, Vertex AI, Large Language Models" },
   { issuer: "Oracle", items: "OCI 2025 Certified AI Foundations Associate" },
   { issuer: "IBM", items: "Python Programming, Python Data Structures, Python Development" },

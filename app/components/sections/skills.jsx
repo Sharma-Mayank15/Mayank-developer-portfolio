@@ -4,6 +4,7 @@ import { personalData } from "@/utils/data/personal-data";
 import { certifications, skillGroups } from "@/utils/data/skills";
 import TechIcon, { iconFor } from "../tech-icon";
 import { Reveal, SectionHeading, Spotlight } from "../ui";
+import CertificateWall from "./certificate-wall";
 import SkillField from "./skill-field";
 
 // Skill name → logo key in tech-icon.jsx. Skills without an entry render as a plain chip.
@@ -94,6 +95,13 @@ export default function Skills() {
             verify <FiArrowUpRight aria-hidden />
           </a>
         </div>
+      </Reveal>
+      <Reveal>
+        <CertificateWall />
+      </Reveal>
+
+      <Reveal>
+        <h3 className="eyebrow mb-4 mt-10 px-1">Also certified</h3>
       </Reveal>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((c, i) => {
