@@ -2,7 +2,7 @@
 
 Personal portfolio of Mayank Sharma: applied AI (computer vision, LLMs/RAG, deep RL) and the real-time React/TypeScript products that ship it.
 
-**Live:** https://mayank-developer-portfolio.vercel.app
+**Live:** https://mayanksharma.is-a.dev
 
 ![Portfolio screenshot](./docs/screenshot.png)
 
