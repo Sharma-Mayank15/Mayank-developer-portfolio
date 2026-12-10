@@ -116,9 +116,6 @@ export default function Skills() {
                     </span>
                     {c.issuer}
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] text-fg-dim" aria-hidden>
-                    {String(items.length).padStart(2, "0")}
-                  </span>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {items.map((it) => (

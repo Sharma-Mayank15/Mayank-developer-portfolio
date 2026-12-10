@@ -59,8 +59,8 @@ export default function CertificateWall() {
     <div>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4 px-1">
         <p className="max-w-xl text-pretty text-sm text-fg-muted">
-          {certificates.length} Anthropic Academy certificates, from Claude Code to agent skills. Click any one to see it
-          full size and verify the credential.
+          My Anthropic Academy certificates, from Claude Code to agent skills. Click any one to see it full size and
+          verify the credential.
         </p>
         <button
           type="button"
@@ -209,10 +209,7 @@ function CertViewer({ start, onClose }) {
     >
       <div className="cert-viewer__backdrop absolute inset-0" onClick={close} aria-hidden />
 
-      <div className="relative z-10 flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-5">
-        <span className="font-mono text-[11px] tabular-nums text-fg-muted">
-          {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-        </span>
+      <div className="relative z-10 flex items-center justify-end px-4 pt-4 sm:px-6 sm:pt-5">
         <button ref={closeRef} type="button" onClick={close} className="cert-viewer__btn grid" aria-label="Close preview">
           <FiX aria-hidden />
         </button>
