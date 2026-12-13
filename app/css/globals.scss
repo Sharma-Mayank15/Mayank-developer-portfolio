@@ -420,3 +420,108 @@ body {
   .cert-cell[aria-hidden] { display: none; }
   .cert-motion-toggle { display: none; }
 }
+
+/* ---------- Badge cabinet (badge-cabinet.jsx) ---------- */
+.badge-tabs__pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.badge-note { animation: cert-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Each badge pops in with a stagger when its tab opens (held until the card scrolls into view). */
+.badge-pop {
+  animation: badge-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.reveal:not(.is-visible) .badge-pop { animation-play-state: paused; }
+@keyframes badge-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.6) rotate(-10deg); }
+}
+
+/* Idle float, offset per badge so the shelf breathes instead of bouncing in sync. */
+.badge-float {
+  animation: badge-float 3.6s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes badge-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+.badge-coin {
+  display: block;
+  perspective: 900px;
+  cursor: pointer;
+  border-radius: 22px;
+  outline: none;
+}
+.badge-coin:focus-visible { box-shadow: 0 0 0 2px rgba(255, 107, 44, 0.7); }
+.badge-coin__inner {
+  position: relative;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.badge-coin[data-flipped] .badge-coin__inner { transform: rotateY(180deg); }
+@media (hover: hover) {
+  .badge-coin:hover .badge-coin__inner { transform: rotateY(180deg); }
+}
+.badge-coin__face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.badge-coin__front { display: grid; place-items: center; }
+.badge-coin__img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+.badge-coin__img--round { padding: 8%; }
+.badge-coin__glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 44, 0.28), transparent 70%);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.badge-coin:hover .badge-coin__glow { opacity: 1; transform: scale(1.15); }
+.badge-coin__back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10%;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 107, 44, 0.35);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 107, 44, 0.14), transparent 60%),
+    #111216;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-pop, .badge-float, .badge-note { animation: none !important; }
+  .badge-coin__inner,
+  .badge-coin[data-flipped] .badge-coin__inner,
+  .badge-coin:hover .badge-coin__inner { transform: none !important; }
+  .badge-coin__back { transform: none; opacity: 0; transition: opacity 0.2s; }
+  .badge-coin__front { transition: opacity 0.2s; }
+  .badge-coin[data-flipped] .badge-coin__back,
+  .badge-coin:hover .badge-coin__back { opacity: 1; }
+  .badge-coin[data-flipped] .badge-coin__front,
+  .badge-coin:hover .badge-coin__front { opacity: 0; }
+}

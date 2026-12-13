@@ -2,7 +2,7 @@ import { FiAward, FiDatabase } from "react-icons/fi";
 import {
   SiAmazonaws, SiCplusplus, SiGoogle, SiIbm, SiJsonwebtokens, SiOracle, SiStripe, SiDocker, SiExpress, SiFastapi, SiFlask, SiGit, SiGooglechrome, SiGooglecloud, SiHtml5, SiJavascript, SiKeras, SiMongodb,
   SiMysql, SiNextdotjs, SiNodedotjs, SiOnnx, SiOpenai, SiOpencv, SiOpenjdk, SiPostgresql, SiPython, SiReact, SiRedux, SiSocketdotio, SiTailwindcss, SiTypescript,
-  SiVercel, SiYolo,
+  SiVercel, SiYolo, SiGithub, SiLeetcode,
 } from "react-icons/si";
 
 // Brand marks missing from the installed icon set, drawn as simple glyphs.
@@ -44,6 +44,8 @@ const ICONS = {
   oracle: [SiOracle, "#ff5a4d"],
   ibm: [SiIbm, "#6ea6ff"],
   award: [FiAward, "#ffd343"],
+  github: [SiGithub, "#ededef"],
+  leetcode: [SiLeetcode, "#ffa116"],
   langchain: [LangChain, "#3ddc97"],
   openai: [SiOpenai, "#ededef"],
   claude: [Claude, "#d97757"],

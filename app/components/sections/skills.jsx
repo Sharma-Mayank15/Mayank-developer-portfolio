@@ -1,9 +1,10 @@
-import { FiArrowUpRight, FiAward } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiStar } from "react-icons/fi";
 import { education } from "@/utils/data/experience";
 import { personalData } from "@/utils/data/personal-data";
 import { certifications, skillGroups } from "@/utils/data/skills";
 import TechIcon, { iconFor } from "../tech-icon";
 import { Reveal, SectionHeading, Spotlight } from "../ui";
+import BadgeCabinet from "./badge-cabinet";
 import CertificateWall from "./certificate-wall";
 import SkillField from "./skill-field";
 
@@ -130,7 +131,16 @@ export default function Skills() {
         })}
       </ul>
 
-      <Reveal className="mt-4">
+      <Reveal>
+        <h3 className="eyebrow mb-4 mt-12 flex items-center gap-2 px-1">
+          <FiStar aria-hidden /> Badges
+        </h3>
+      </Reveal>
+      <Reveal>
+        <BadgeCabinet />
+      </Reveal>
+
+      <Reveal className="mt-12">
         <Spotlight className="p-5 sm:p-6">
           <h3 className="eyebrow mb-5">Education</h3>
           <ol className="grid gap-6 sm:grid-cols-2 sm:gap-8">
