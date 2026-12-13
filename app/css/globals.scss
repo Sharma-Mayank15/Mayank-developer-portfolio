@@ -505,7 +505,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .badge-coin:focus-visible { box-shadow: 0 0 0 2px rgba(255, 107, 44, 0.7); }
-.badge-coin .badge-float { width: 100%; perspective: 700px; }
+.badge-coin .badge-float { width: 100%; max-width: 190px; perspective: 700px; }
 .badge-coin__tilt {
   position: relative;
   display: block;
@@ -573,7 +573,7 @@ body {
   place-items: center;
   touch-action: pan-y;
 }
-.badge-stage__fly { position: relative; width: 100%; height: 100%; }
+.badge-stage__fly { position: relative; z-index: 1; width: 100%; height: 100%; }
 .badge-stage__tilt {
   width: 100%;
   height: 100%;

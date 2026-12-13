@@ -43,17 +43,19 @@ function tiltHandlers(max) {
   };
 }
 
-function BadgeArt({ badge, sizes, priority, className = "" }) {
+// Unoptimized on purpose: the PNGs are small, and shelf and viewer then share one cached file, so the
+// viewer never waits on a new size mid-spin.
+function BadgeArt({ badge, priority, className = "" }) {
   return (
     <span className={`badge-art ${className}`} style={{ "--mask": `url(${badge.image})` }}>
-      <Image src={badge.image} alt="" width={440} height={440} sizes={sizes} priority={priority} draggable={false} className="badge-art__img" />
+      <Image src={badge.image} alt="" width={440} height={440} unoptimized priority={priority} draggable={false} className="badge-art__img" />
       <span className="badge-art__holo" aria-hidden />
       <span className="badge-art__sweep" aria-hidden />
     </span>
   );
 }
 
-function BadgeCoin({ badge, index, onOpen }) {
+function BadgeCoin({ badge, index, onOpen, showLabel }) {
   const tilt = tiltHandlers(26);
   return (
     <li className="badge-pop" style={{ "--i": index }}>
@@ -68,10 +70,10 @@ function BadgeCoin({ badge, index, onOpen }) {
         <span className="badge-float" style={{ "--d": `${(index % 7) * -0.9}s` }}>
           <span className="badge-coin__tilt">
             <span className="badge-coin__glow" aria-hidden />
-            <BadgeArt badge={badge} sizes="(min-width: 1024px) 150px, (min-width: 640px) 22vw, 30vw" />
+            <BadgeArt badge={badge} />
           </span>
         </span>
-        <span className="badge-coin__label">{badge.name}</span>
+        {showLabel && <span className="badge-coin__label">{badge.name}</span>}
       </button>
     </li>
   );
@@ -206,7 +208,7 @@ function BadgeViewer({ group, start, onClose }) {
           <div ref={flyRef} className="badge-stage__fly">
             <div className="badge-stage__tilt" {...tilt}>
               <div key={index} className="badge-stage__spin" data-dir={dir}>
-                <BadgeArt badge={badge} sizes="(min-width: 640px) 360px, 70vw" priority className="badge-art--big" />
+                <BadgeArt badge={badge} priority className="badge-art--big" />
               </div>
             </div>
           </div>
@@ -319,7 +321,7 @@ export default function BadgeCabinet() {
         className={`mt-6 grid gap-x-3 gap-y-6 sm:gap-x-5 ${group.items.length > 6 ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6" : "grid-cols-2 sm:grid-cols-4"}`}
       >
         {group.items.map((b, i) => (
-          <BadgeCoin key={b.slug} badge={b} index={i} onOpen={onOpen} />
+          <BadgeCoin key={b.slug} badge={b} index={i} onOpen={onOpen} showLabel={group.key !== "academy"} />
         ))}
       </ul>
 
