@@ -1,90 +1,254 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiX } from "react-icons/fi";
 import { badgeGroups } from "@/utils/data/badges";
 import TechIcon from "../tech-icon";
 
 /*
- * Badge cabinet: one tab per platform (Claude Academy, LeetCode, GitHub). Badges float gently on a
- * card, pop in with a stagger when you switch tabs, and flip like a coin on hover, focus or tap to
- * show what the badge is for, when it was earned and a link to check it.
- * Reduced motion: no float or pop, and the flip becomes a cross-fade. Styles: globals.scss.
+ * Badge cabinet: one tab per platform (Claude Academy, LeetCode, GitHub).
+ * Shelf: badges pop in with a stagger when a tab opens and float gently. Hover tilts a badge toward
+ * the pointer like a held medal, with a holographic shine masked to its shape and a light sweep.
+ * Viewer (click / Enter): the badge flies out of the shelf, spins in like a tossed coin over a burst
+ * of rays and sparks, then follows the pointer in 3D. Arrows, swipe, Esc, focus trap.
+ * Reduced motion: no float, pop, tilt, spin or burst. Styles: globals.scss "Badge cabinet".
  */
 
 const ICONS = { academy: "claude", leetcode: "leetcode", github: "github" };
+const SPARKS = 14;
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function BadgeCoin({ badge, index, group }) {
-  const [flipped, setFlipped] = useState(false);
-  const round = group.key !== "academy";
+// Pointer-tracked tilt: writes CSS vars on the element, no React state per frame.
+function tiltHandlers(max) {
+  return {
+    onPointerMove: (e) => {
+      if (e.pointerType === "touch" || reducedMotion()) return;
+      const el = e.currentTarget;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--rx", `${(0.5 - y) * max}deg`);
+      el.style.setProperty("--ry", `${(x - 0.5) * max}deg`);
+      el.style.setProperty("--mx", `${x * 100}%`);
+      el.style.setProperty("--my", `${y * 100}%`);
+    },
+    onPointerLeave: (e) => {
+      const s = e.currentTarget.style;
+      ["--rx", "--ry", "--mx", "--my"].forEach((v) => s.removeProperty(v));
+    },
+  };
+}
 
+function BadgeArt({ badge, sizes, priority, className = "" }) {
+  return (
+    <span className={`badge-art ${className}`} style={{ "--mask": `url(${badge.image})` }}>
+      <Image src={badge.image} alt="" width={440} height={440} sizes={sizes} priority={priority} draggable={false} className="badge-art__img" />
+      <span className="badge-art__holo" aria-hidden />
+      <span className="badge-art__sweep" aria-hidden />
+    </span>
+  );
+}
+
+function BadgeCoin({ badge, index, onOpen }) {
+  const tilt = tiltHandlers(26);
   return (
     <li className="badge-pop" style={{ "--i": index }}>
-      <div
-        role="button"
-        tabIndex={0}
-        aria-pressed={flipped}
-        aria-label={`${badge.name}. ${flipped ? "Showing details" : "Show details"}`}
-        className="badge-coin group"
-        data-flipped={flipped || undefined}
-        onClick={(e) => {
-          if (e.target.closest("a")) return;
-          setFlipped((f) => !f);
-        }}
-        onKeyDown={(e) => {
-          if (e.target !== e.currentTarget) return;
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setFlipped((f) => !f);
-          }
-        }}
-        onMouseLeave={() => setFlipped(false)}
+      <button
+        type="button"
+        className="badge-coin"
+        aria-label={`${badge.name}. Open badge`}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={(e) => onOpen(index, e.currentTarget, e.detail === 0)}
+        {...tilt}
       >
-        <div className="badge-float" style={{ "--d": `${(index % 7) * -0.9}s` }}>
-          <div className="badge-coin__inner">
-            <div className="badge-coin__face badge-coin__front">
-              <span className="badge-coin__glow" aria-hidden />
-              <Image
-                src={badge.image}
-                alt=""
-                width={440}
-                height={440}
-                sizes="(min-width: 1024px) 150px, (min-width: 640px) 22vw, 30vw"
-                className={`badge-coin__img ${round ? "badge-coin__img--round" : ""}`}
-                draggable={false}
+        <span className="badge-float" style={{ "--d": `${(index % 7) * -0.9}s` }}>
+          <span className="badge-coin__tilt">
+            <span className="badge-coin__glow" aria-hidden />
+            <BadgeArt badge={badge} sizes="(min-width: 1024px) 150px, (min-width: 640px) 22vw, 30vw" />
+          </span>
+        </span>
+        <span className="badge-coin__label">{badge.name}</span>
+      </button>
+    </li>
+  );
+}
+
+function BadgeViewer({ group, start, onClose }) {
+  const items = group.items;
+  const n = items.length;
+  const [index, setIndex] = useState(start.index);
+  const [dir, setDir] = useState(0);
+  const [closing, setClosing] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef(null);
+  const flyRef = useRef(null);
+  const closeRef = useRef(null);
+  const swipe = useRef(null);
+  const badge = items[index];
+  const tilt = tiltHandlers(34);
+
+  const go = useCallback(
+    (step) => {
+      setDir(step);
+      setIndex((i) => (i + step + n) % n);
+    },
+    [n]
+  );
+
+  const close = useCallback(() => {
+    if (reducedMotion()) return onClose();
+    setClosing(true);
+    setTimeout(onClose, 260);
+  }, [onClose]);
+
+  useEffect(() => setMounted(true), []);
+
+  // Lock scroll, focus the close button, hand focus back on close (keyboard opens only).
+  useEffect(() => {
+    if (!mounted) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    const trigger = start.trigger;
+    return () => {
+      document.body.style.overflow = prev;
+      if (trigger) trigger.focus({ preventScroll: true });
+      else document.activeElement?.blur?.();
+    };
+  }, [mounted, start.trigger]);
+
+  // Fly the badge out of its shelf spot into the stage (FLIP); the coin spin runs inside it.
+  useEffect(() => {
+    const el = flyRef.current;
+    const from = start.rect;
+    if (!mounted || !el || !from || reducedMotion() || !el.animate) return;
+    const to = el.getBoundingClientRect();
+    if (!to.width) return;
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], {
+      duration: 700,
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+    });
+  }, [mounted, start.rect]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") return close();
+      if (e.key === "ArrowRight") return go(1);
+      if (e.key === "ArrowLeft") return go(-1);
+      if (e.key === "Tab" && dialogRef.current) {
+        const f = [...dialogRef.current.querySelectorAll("a[href],button:not([disabled])")].filter((x) => x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [close, go]);
+
+  const onPointerDown = (e) => {
+    swipe.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s) return;
+    const dx = e.clientX - s.x;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(dx < 0 ? 1 : -1);
+  };
+
+  if (!mounted) return null;
+
+  return createPortal(
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="badge-viewer-title" className="badge-viewer fixed inset-0 z-[100] flex flex-col" data-closing={closing || undefined}>
+      <div className="cert-viewer__backdrop absolute inset-0" onClick={close} aria-hidden />
+
+      <div className="relative z-10 flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-5">
+        <span className="flex items-center gap-2 font-mono text-[11px] text-fg-muted">
+          <TechIcon name={ICONS[group.key]} className="h-3.5 w-3.5" />
+          {group.label}
+        </span>
+        <button ref={closeRef} type="button" onClick={close} className="cert-viewer__btn grid" aria-label="Close badge">
+          <FiX aria-hidden />
+        </button>
+      </div>
+
+      <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center gap-3 px-3 sm:gap-8 sm:px-6">
+        <button type="button" onClick={() => go(-1)} className="cert-viewer__btn hidden sm:grid" aria-label="Previous badge">
+          <FiArrowLeft aria-hidden />
+        </button>
+
+        <div className="badge-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+          <div key={`burst-${index}`} className="badge-burst" aria-hidden>
+            <span className="badge-burst__rays" />
+            <span className="badge-burst__ring" />
+            {Array.from({ length: SPARKS }, (_, i) => (
+              <span
+                key={i}
+                className="badge-burst__spark"
+                style={{ "--a": `${(360 / SPARKS) * i + (i % 2) * 9}deg`, "--r": `${i % 3 === 0 ? 300 : 240}%`, "--t": `${(i % 4) * 40}ms` }}
               />
-            </div>
-            <div className="badge-coin__face badge-coin__back" aria-hidden={!flipped}>
-              <span className="line-clamp-2 text-pretty text-[10.5px] font-medium leading-tight text-fg sm:line-clamp-3 sm:text-[13px] sm:leading-snug">{badge.name}</span>
-              <span className="mt-1.5 hidden text-pretty text-[11px] leading-snug text-fg-muted sm:block">{badge.about}</span>
-              {badge.date && <span className="mt-1 font-mono text-[9.5px] text-fg-dim sm:mt-1.5 sm:text-[10px]">{badge.date}</span>}
-              <a
-                href={badge.url}
-                target="_blank"
-                rel="noreferrer"
-                tabIndex={flipped ? 0 : -1}
-                className="mt-1.5 inline-flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] text-signal sm:mt-2.5 sm:text-[10.5px] hover:text-signal-soft focus-visible:outline-none focus-visible:underline"
-              >
-                {group.linkLabel} <FiArrowUpRight aria-hidden />
-              </a>
+            ))}
+          </div>
+          <div ref={flyRef} className="badge-stage__fly">
+            <div className="badge-stage__tilt" {...tilt}>
+              <div key={index} className="badge-stage__spin" data-dir={dir}>
+                <BadgeArt badge={badge} sizes="(min-width: 640px) 360px, 70vw" priority className="badge-art--big" />
+              </div>
             </div>
           </div>
         </div>
+
+        <button type="button" onClick={() => go(1)} className="cert-viewer__btn hidden sm:grid" aria-label="Next badge">
+          <FiArrowRight aria-hidden />
+        </button>
       </div>
-    </li>
+
+      <div key={`cap-${index}`} className="badge-caption relative z-10 mx-auto w-full max-w-xl px-5 pb-6 pt-2 text-center sm:pb-10">
+        <h3 id="badge-viewer-title" className="text-balance font-serif text-2xl text-fg sm:text-3xl">
+          {badge.name}
+        </h3>
+        <p className="mt-2 text-pretty text-sm text-fg-muted">
+          {badge.about}
+          {badge.date && <span className="text-fg-dim"> in {badge.date}</span>}
+        </p>
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => go(-1)} className="cert-viewer__btn grid sm:hidden" aria-label="Previous badge">
+            <FiArrowLeft aria-hidden />
+          </button>
+          <a href={badge.url} target="_blank" rel="noreferrer" className="btn-primary">
+            {group.linkLabel} <FiArrowUpRight aria-hidden />
+          </a>
+          <button type="button" onClick={() => go(1)} className="cert-viewer__btn grid sm:hidden" aria-label="Next badge">
+            <FiArrowRight aria-hidden />
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
 export default function BadgeCabinet() {
   const [active, setActive] = useState(badgeGroups[0].key);
+  const [open, setOpen] = useState(null);
   const group = badgeGroups.find((g) => g.key === active);
   const tabsRef = useRef(null);
   const [pill, setPill] = useState(null);
 
-  // Slide the highlight pill under the active tab.
   useIsoLayoutEffect(() => {
     const measure = () => {
       const el = tabsRef.current?.querySelector(`[data-key="${active}"]`);
@@ -105,6 +269,12 @@ export default function BadgeCabinet() {
     tabsRef.current?.querySelector(`[data-key="${next}"]`)?.focus();
   };
 
+  const onOpen = useCallback((index, el, viaKeyboard) => {
+    const art = el.querySelector(".badge-art") || el;
+    setOpen({ index, rect: art.getBoundingClientRect(), trigger: viaKeyboard ? el : null });
+  }, []);
+  const onClose = useCallback(() => setOpen(null), []);
+
   return (
     <div className="card badge-cabinet p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -121,7 +291,7 @@ export default function BadgeCabinet() {
               aria-controls="badge-panel"
               tabIndex={g.key === active ? 0 : -1}
               onClick={() => setActive(g.key)}
-              className={`relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] sm:px-4 sm:text-[13px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 ${
+              className={`relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 sm:px-4 sm:text-[13px] ${
                 g.key === active ? "text-fg" : "text-fg-muted hover:text-fg"
               }`}
             >
@@ -138,7 +308,7 @@ export default function BadgeCabinet() {
       </div>
 
       <p key={`note-${active}`} className="badge-note mt-4 max-w-2xl text-pretty text-sm text-fg-muted">
-        {group.note} <span className="text-fg-dim">Hover or tap a badge to flip it.</span>
+        {group.note} <span className="text-fg-dim">Click any badge to open it.</span>
       </p>
 
       <ul
@@ -146,14 +316,14 @@ export default function BadgeCabinet() {
         id="badge-panel"
         role="tabpanel"
         aria-labelledby={`badge-tab-${active}`}
-        className={`mt-6 grid gap-x-3 gap-y-5 sm:gap-x-5 ${
-          group.items.length > 6 ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6" : "grid-cols-2 sm:grid-cols-4"
-        }`}
+        className={`mt-6 grid gap-x-3 gap-y-6 sm:gap-x-5 ${group.items.length > 6 ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6" : "grid-cols-2 sm:grid-cols-4"}`}
       >
         {group.items.map((b, i) => (
-          <BadgeCoin key={b.slug} badge={b} index={i} group={group} />
+          <BadgeCoin key={b.slug} badge={b} index={i} onOpen={onOpen} />
         ))}
       </ul>
+
+      {open && <BadgeViewer group={group} start={open} onClose={onClose} />}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 // Badges for the badge cabinet (app/components/sections/badge-cabinet.jsx), one group per platform.
-// Images live in public/badges/<group>/. Claude Academy badges are captures of the dashboard badge
-// on the card colour (#0c0d10), so they sit on a .card surface; LeetCode and GitHub ones are
-// transparent PNGs from the platforms. `url` is the public page a visitor can check.
+// Images live in public/badges/<group>/ as transparent PNGs (the shine and glow are masked to their
+// shape). Claude Academy ones are captures of the dashboard badge with the dark background cut out;
+// LeetCode and GitHub ones come from the platforms. `url` is the public page a visitor can check.
 
 const academy = (id) => `https://academy.claude.com/badges/${id}`;
 const LEETCODE = "https://leetcode.com/u/Mayank_1511/";
@@ -37,7 +37,7 @@ export const badgeGroups = [
     { slug: "ai-fluency-k12-educators", name: "AI Fluency for pK-12 educators", date: "Aug 2026", url: academy("64ff674f-18bb-4137-a3e4-039d684ddf1c") },
     { slug: "ai-fluency-students", name: "AI Fluency for students", date: "Jun 2026", url: academy("7df4ffee-6948-475d-ba63-7dd180388bac") },
     { slug: "teaching-ai-fluency", name: "Teaching AI Fluency", date: "Jun 2026", url: academy("d732f4d6-c037-4125-9ab3-a5609dcef6a4") },
-    ].map((b) => ({ ...b, image: `/badges/academy/${b.slug}.jpg`, about: "Course completed on Claude Academy" })),
+    ].map((b) => ({ ...b, image: `/badges/academy/${b.slug}.png`, about: "Course completed on Claude Academy" })),
   },
   {
     key: "leetcode",
