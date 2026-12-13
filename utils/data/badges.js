@@ -37,7 +37,7 @@ export const badgeGroups = [
     { slug: "ai-fluency-k12-educators", name: "AI Fluency for pK-12 educators", date: "Aug 2026", url: academy("64ff674f-18bb-4137-a3e4-039d684ddf1c") },
     { slug: "ai-fluency-students", name: "AI Fluency for students", date: "Jun 2026", url: academy("7df4ffee-6948-475d-ba63-7dd180388bac") },
     { slug: "teaching-ai-fluency", name: "Teaching AI Fluency", date: "Jun 2026", url: academy("d732f4d6-c037-4125-9ab3-a5609dcef6a4") },
-    ].map((b) => ({ ...b, image: `/badges/academy/${b.slug}.jpg`, about: "Claude Academy course completion" })),
+    ].map((b) => ({ ...b, image: `/badges/academy/${b.slug}.jpg`, about: "Course completed on Claude Academy" })),
   },
   {
     key: "leetcode",

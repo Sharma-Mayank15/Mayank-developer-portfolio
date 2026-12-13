@@ -58,15 +58,15 @@ function BadgeCoin({ badge, index, group }) {
               />
             </div>
             <div className="badge-coin__face badge-coin__back" aria-hidden={!flipped}>
-              <span className="text-pretty text-[12px] font-medium leading-snug text-fg sm:text-[13px]">{badge.name}</span>
-              <span className="mt-1.5 text-pretty text-[10.5px] leading-snug text-fg-muted sm:text-[11px]">{badge.about}</span>
-              {badge.date && <span className="mt-1.5 font-mono text-[10px] text-fg-dim">{badge.date}</span>}
+              <span className="line-clamp-2 text-pretty text-[10.5px] font-medium leading-tight text-fg sm:line-clamp-3 sm:text-[13px] sm:leading-snug">{badge.name}</span>
+              <span className="mt-1.5 hidden text-pretty text-[11px] leading-snug text-fg-muted sm:block">{badge.about}</span>
+              {badge.date && <span className="mt-1 font-mono text-[9.5px] text-fg-dim sm:mt-1.5 sm:text-[10px]">{badge.date}</span>}
               <a
                 href={badge.url}
                 target="_blank"
                 rel="noreferrer"
                 tabIndex={flipped ? 0 : -1}
-                className="mt-2.5 inline-flex items-center gap-1 font-mono text-[10.5px] text-signal hover:text-signal-soft focus-visible:outline-none focus-visible:underline"
+                className="mt-1.5 inline-flex items-center gap-1 whitespace-nowrap font-mono text-[9.5px] text-signal sm:mt-2.5 sm:text-[10.5px] hover:text-signal-soft focus-visible:outline-none focus-visible:underline"
               >
                 {group.linkLabel} <FiArrowUpRight aria-hidden />
               </a>
@@ -121,11 +121,11 @@ export default function BadgeCabinet() {
               aria-controls="badge-panel"
               tabIndex={g.key === active ? 0 : -1}
               onClick={() => setActive(g.key)}
-              className={`relative z-10 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 sm:px-4 ${
+              className={`relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] sm:px-4 sm:text-[13px] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 ${
                 g.key === active ? "text-fg" : "text-fg-muted hover:text-fg"
               }`}
             >
-              <TechIcon name={ICONS[g.key]} className="h-3.5 w-3.5 shrink-0" />
+              <TechIcon name={ICONS[g.key]} className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
               {g.label}
             </button>
           ))}

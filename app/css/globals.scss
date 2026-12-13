@@ -497,6 +497,7 @@ body {
   transition: opacity 0.4s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .badge-coin:hover .badge-coin__glow { opacity: 1; transform: scale(1.15); }
+@media (min-width: 640px) { .badge-coin__back { padding: 10%; } }
 .badge-coin__back {
   transform: rotateY(180deg);
   display: flex;
@@ -504,7 +505,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 10%;
+  padding: 7%;
   border-radius: 22px;
   border: 1px solid rgba(255, 107, 44, 0.35);
   background:
