@@ -87,18 +87,18 @@ export default function Navbar() {
   const openPalette = () => window.dispatchEvent(new Event("open-command-palette"));
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      <nav
-        className={`glass pointer-events-auto flex w-full max-w-3xl items-center justify-between rounded-full px-2 py-2 transition-all duration-500 ${
-          scrolled || open ? "glass-raised" : ""
-        }`}
-        aria-label="Main"
-      >
-        <Link href="/#top" className="flex items-center gap-2.5 rounded-full py-1 pl-2 pr-3" onClick={() => setOpen(false)}>
-          <span className="text-fg">
+    // At the top the nav is a floating pill. Once the page scrolls it docks: the pill stretches into a
+    // full-width bar, the name glides to the left corner and search to the right (styles: .site-nav).
+    <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center" data-docked={scrolled || undefined}>
+      <nav className={`site-nav glass pointer-events-auto w-full items-center ${scrolled || open ? "glass-raised" : ""}`} data-docked={scrolled || undefined} aria-label="Main">
+        <Link href="/#top" className="site-nav__brand flex items-center gap-2.5 justify-self-start rounded-full py-1 pl-2 pr-3" onClick={() => setOpen(false)}>
+          <span className="site-nav__mark text-fg">
             <Mark />
           </span>
           <span className="whitespace-nowrap text-sm font-medium text-fg">Mayank Sharma</span>
+          <span className="site-nav__role hidden whitespace-nowrap text-sm text-fg-dim lg:block" aria-hidden={!scrolled}>
+            AI &amp; Software Engineer
+          </span>
         </Link>
 
         <ul className="relative hidden items-center md:flex">
@@ -122,7 +122,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 justify-self-end">
           <button
             type="button"
             onClick={openPalette}

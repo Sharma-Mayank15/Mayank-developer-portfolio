@@ -80,7 +80,7 @@ export default async function Hero() {
               ["Based in", personalData.location],
               ["Local time", <LocalTime key="t" />],
               ["Focus", "Applied AI · LLMs · CV"],
-              ["Ships with", "Python · React · TypeScript · FastAPI"],
+              ["Ships with", "Python · PyTorch · LangChain · React · TypeScript · FastAPI"],
             ].map(([k, v]) => (
               <div key={k}>
                 <div className="eyebrow mb-1.5">{k}</div>
